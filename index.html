@@ -245,14 +245,14 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 <span class="rail-item" title="сервисы" aria-label="сервисы"><img class="rail-icon rail-icon-16" src="salary-menu/6435f.svg" alt=""></span>
 </div>
 </aside>
-<nav id="prototype-switcher" aria-label="Ветка прототипа"><button type="button" data-branch="initiator" aria-pressed="true">инициатор</button><button type="button" data-branch="cb" aria-pressed="false">C&amp;B</button><button type="button" data-branch="approver" aria-pressed="false">доп. согласующий</button></nav>
+<nav id="prototype-switcher" aria-label="Ветка прототипа"><button type="button" data-branch="initiator" aria-pressed="true">инициатор</button><button type="button" data-branch="cb" aria-pressed="false">C&amp;B</button><button type="button" data-branch="approver" aria-pressed="false">доп. согласующий</button><div id="mobile-role-segment"></div></nav>
 <section id="branch-preview" hidden><h1></h1><p>экраны этой ветки пока не подключены</p></section>
 <main>
-<header class="page-head"><p>главная · заявки</p><h1>изменение оклада для офисных сотрудников</h1><p id="subtitle">выберите сотрудника, чей оклад хотите изменить</p></header>
+<header class="page-head"><button id="mobile-back" type="button" aria-label="назад к выбору сотрудника"><img src="salary-sphere/arrow-left.svg" width="24" height="24" alt=""></button><p>главная · заявки</p><h1>изменение оклада для офисных сотрудников</h1><p id="subtitle">выберите сотрудника, чей оклад хотите изменить</p></header>
 <div class="help"><div><strong><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 2.75C6.89137 2.75 2.75 6.89137 2.75 12C2.75 17.1086 6.89137 21.25 12 21.25C17.1086 21.25 21.25 17.1086 21.25 12C21.25 6.89137 17.1086 2.75 12 2.75ZM1.25 12C1.25 6.06294 6.06294 1.25 12 1.25C17.9371 1.25 22.75 6.06294 22.75 12C22.75 17.9371 17.9371 22.75 12 22.75C6.06294 22.75 1.25 17.9371 1.25 12ZM10.1779 11C10.1779 10.546 10.546 10.1779 11 10.1779H12.5037C12.9578 10.1779 13.3258 10.546 13.3258 11V15.1779H14C14.454 15.1779 14.8221 15.546 14.8221 16C14.8221 16.454 14.454 16.8221 14 16.8221L12.5037 16.8221L11 16.8221C10.546 16.8221 10.1779 16.454 10.1779 16C10.1779 15.546 10.546 15.1779 11 15.1779H11.6817V11.8221H11C10.546 11.8221 10.1779 11.454 10.1779 11ZM12 8.5C12.6904 8.5 13.25 7.94036 13.25 7.25C13.25 6.55964 12.6904 6 12 6C11.3096 6 10.75 6.55964 10.75 7.25C10.75 7.94036 11.3096 8.5 12 8.5Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
 </svg>появились вопросы?</strong><small>ознакомьтесь с инструкцией</small></div><button id="help-open" type="button">посмотреть инструкцию</button></div>
-<section id="entry"><button class="primary" id="add" type="button">выбрать сотрудника</button></section>
+<section id="entry"><button class="primary" id="add" type="button">выбрать сотрудника</button><div id="mobile-entry-button"></div></section>
 <form id="request" hidden>
   <div class="salary-layout">
     <div class="salary-fields">
@@ -267,19 +267,19 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
       <div>
         <strong class="attachment-title">необязательные документы</strong>
         <p class="hint">например должностная инструкция, оффер или рыночный анализ</p>
-        <div class="drop" id="drop"><span>перенесите сюда документ<br>или</span><button type="button" id="pick">загрузите</button></div>
+        <div class="drop" id="drop"><span>перенесите сюда документ<br>или</span><button type="button" id="pick"><span class="desktop-upload-label">загрузите</span><span class="mobile-upload-label">загрузить</span></button></div>
         <p class="hint format">формат документа jpg, jpeg, png, pdf, heic, размер файла не больше 30 МБ</p>
         <p id="file-error" role="status" class="hint"></p><ul id="file-list" class="file-list"></ul>
       </div>
       <label class="field comment"><span id="comment-label">комментарий</span><textarea id="comment" required rows="3" placeholder="комментарий"></textarea></label>
     </div>
     <div id="pay">
-      <div class="pay-heading"><h2>условия оплаты</h2><button class="icon" id="pay-toggle" type="button" aria-pressed="false" aria-controls="pay-table" aria-label="скрыть суммы оклада и дохода"><svg aria-hidden="true" data-eye="hide" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <div class="mobile-pay-sticky"><div class="pay-heading"><h2>условия оплаты</h2><button class="icon" id="pay-toggle" type="button" aria-pressed="false" aria-controls="pay-table" aria-label="скрыть суммы оклада и дохода"><svg aria-hidden="true" data-eye="hide" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M1.46969 1.46967C1.76258 1.17678 2.23745 1.17678 2.53035 1.46967L22.5303 21.4697C22.8232 21.7626 22.8232 22.2374 22.5303 22.5303C22.2375 22.8232 21.7626 22.8232 21.4697 22.5303L17.3626 18.4232C16.0753 19.1017 14.6693 19.5306 13.2189 19.6852C11.5788 19.8599 9.92032 19.6799 8.35598 19.1572C6.79164 18.6346 5.35802 17.7815 4.15241 16.656C2.94681 15.5304 1.99741 14.1587 1.36865 12.6339C1.36525 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36525 11.3743 1.36865 11.3661C2.19541 9.36115 3.56949 7.63706 5.32505 6.38569L1.46969 2.53033C1.17679 2.23744 1.17679 1.76256 1.46969 1.46967ZM6.4028 7.46344C4.78197 8.55823 3.51407 10.1072 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.3089 13.3978 4.13198 14.5848 5.17604 15.5595C6.2244 16.5383 7.47102 17.28 8.83132 17.7345C10.1916 18.189 11.6338 18.3456 13.0599 18.1936C14.1655 18.0758 15.2414 17.7747 16.2441 17.3047L14.0678 15.1284C13.4494 15.5372 12.7189 15.7565 11.9673 15.75C10.9841 15.7414 10.0435 15.3471 9.34823 14.6518C8.65295 13.9565 8.25857 13.016 8.25002 12.0327C8.24349 11.2812 8.46279 10.5506 8.87157 9.93222L6.4028 7.46344ZM9.96964 11.0303C9.82346 11.3363 9.74697 11.6743 9.74997 12.0197C9.75509 12.6096 9.99172 13.174 10.4089 13.5911C10.8261 14.0083 11.3904 14.2449 11.9803 14.2501C12.3257 14.2531 12.6637 14.1766 12.9697 14.0304L9.96964 11.0303ZM17.0623 7.12491C15.1803 6.02055 12.9885 5.56251 10.8218 5.82073C10.4105 5.86975 10.0373 5.57605 9.98829 5.16475C9.93927 4.75345 10.233 4.38029 10.6443 4.33127C13.1363 4.03429 15.657 4.56108 17.8215 5.83119C19.986 7.1013 21.6753 9.04492 22.6314 11.3652C22.6332 11.3695 22.6349 11.3738 22.6366 11.3781C22.6381 11.382 22.6397 11.386 22.6411 11.39C22.787 11.7829 22.787 12.2151 22.6411 12.608C22.638 12.6164 22.6348 12.6247 22.6314 12.633C22.2382 13.5862 21.7186 14.4821 21.0866 15.2967C20.8327 15.624 20.3615 15.6835 20.0343 15.4296C19.707 15.1757 19.6475 14.7045 19.9015 14.3773C20.4474 13.6736 20.8969 12.9001 21.2379 12.0774C21.2547 12.0264 21.2547 11.9715 21.2379 11.9206C20.4053 9.91019 18.9393 8.22631 17.0623 7.12491Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
 </svg><svg aria-hidden="true" data-eye="show" hidden width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 5.75061C10.0196 5.75061 8.08376 6.33865 6.43794 7.44018C4.79701 8.53843 3.51806 10.0978 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.51806 13.9022 4.79701 15.4616 6.43794 16.5598C8.08376 17.6613 10.0196 18.2494 12 18.2494C13.9804 18.2494 15.9163 17.6613 17.5621 16.5598C19.203 15.4616 20.482 13.9022 21.2379 12.0784C21.2547 12.0275 21.2547 11.9725 21.2379 11.9216C20.482 10.0978 19.203 8.53843 17.5621 7.44018C15.9163 6.33865 13.9804 5.75061 12 5.75061ZM5.60363 6.19361C7.49632 4.92685 9.72253 4.25061 12 4.25061C14.2775 4.25061 16.5037 4.92685 18.3964 6.19361C20.2891 7.46037 21.763 9.26059 22.6314 11.366C22.6348 11.3743 22.638 11.3826 22.6411 11.391C22.787 11.7839 22.787 12.2161 22.6411 12.609C22.638 12.6174 22.6348 12.6257 22.6314 12.6339C21.763 14.7394 20.2891 16.5396 18.3964 17.8064C16.5037 19.0731 14.2775 19.7494 12 19.7494C9.72253 19.7494 7.49632 19.0731 5.60363 17.8064C3.71094 16.5396 2.237 14.7394 1.36867 12.6339C1.36526 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36526 11.3743 1.36867 11.366C2.237 9.26059 3.71094 7.46037 5.60363 6.19361ZM12 9.74999C10.7574 9.74999 9.75002 10.7574 9.75002 12C9.75002 13.2426 10.7574 14.25 12 14.25C13.2427 14.25 14.25 13.2426 14.25 12C14.25 10.7574 13.2427 9.74999 12 9.74999ZM8.25002 12C8.25002 9.92893 9.92895 8.24999 12 8.24999C14.0711 8.24999 15.75 9.92893 15.75 12C15.75 14.0711 14.0711 15.75 12 15.75C9.92895 15.75 8.25002 14.0711 8.25002 12Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
 </svg></button></div>
-      <table id="pay-table"><thead><tr><th scope="col">показатель</th><th scope="col">текущие условия<small id="old-date"></small></th><th scope="col" class="future" hidden>новые условия<small id="new-date"></small></th></tr></thead>
+      <div id="mobile-pay-view"></div><div id="mobile-pay-head" aria-hidden="true"></div></div><div class="mobile-pay-scroll" tabindex="0" role="region" aria-label="таблица условий оплаты"><table id="pay-table"><thead><tr><th scope="col">показатель</th><th scope="col">текущие условия<small id="old-date"></small></th><th scope="col" class="future" hidden>новые условия<small id="new-date"></small></th></tr></thead>
       <tbody>
         <tr><th scope="row">оклад без РК СН</th><td><span class="pay-amount">100 000 ₽</span></td><td class="future" hidden><span class="pay-amount" data-out="base"></span><small data-growth="base"></small></td></tr>
         <tr><th scope="row">районный коэффициент</th><td>10%</td><td class="future" hidden data-out="regional"></td></tr>
@@ -291,10 +291,11 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
         <tr><th scope="row">сдельное премирование</th><td>не применяется</td><td class="future" hidden data-out="piecework"></td></tr>
         <tr><th scope="row">тип бюджета</th><td>Capex/Opex</td><td class="future" hidden data-out="budget"></td></tr>
         <tr><th scope="row">совокупный доход</th><td><span class="pay-amount">150 000 ₽</span></td><td class="future" hidden><span class="pay-amount" data-out="income"></span><small data-growth="income"></small></td></tr>
-      </tbody></table>
+      </tbody></table></div>
     </div>
   </div>
-  <footer><div class="footer-actions"><button class="primary" type="submit">далее</button><p id="result" role="status"></p><button id="cancel-request" class="link" type="button">отменить заявку</button></div></footer>
+  <div id="mobile-form-end" aria-hidden="true"></div>
+  <footer><div class="footer-actions"><div id="mobile-bottom-button"></div><button class="primary" type="submit">далее</button><p id="result" role="status"></p><button id="cancel-request" class="link" type="button">отменить заявку</button></div></footer>
 </form>
 
 <section id="submitted" hidden aria-label="отправленная заявка">
@@ -624,6 +625,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     showForm();
     get('reason').focus({preventScroll:true});
   });
+  get('mobile-back').addEventListener('click',()=>get('employee-edit').click());
   get('employee-edit').addEventListener('click', () => {
     form.hidden = true;
     get('entry').hidden = get('subtitle').hidden = false;
@@ -793,17 +795,18 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 })();
 </script>
-<script defer src="salary-sphere/salary-sphere.js?v=review-screen-3"></script>
+<script defer src="salary-sphere/salary-sphere.js?v=mobile-components-10"></script>
 
 <script>
 (() => {
-  const controls = [...document.querySelectorAll('#prototype-switcher button')];
+  const controls = [...document.querySelectorAll('#prototype-switcher > button')];
   const main = document.querySelector('body > main');
   const success = document.getElementById('success');
   const preview = document.getElementById('branch-preview');
   const cb = document.getElementById('cb-screen');
   const approver=document.getElementById('approver-screen');
   let selected = 'initiator';
+  document.body.dataset.prototypeBranch=selected;
   let initiatorState = {mainHidden:main.hidden,successHidden:success.hidden,scrollY:0};
   function selectBranch(branch) {
     if(branch === selected) return;
@@ -831,5 +834,160 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
   if(controls.some(button=>button.dataset.branch === saved)) selectBranch(saved);
 })();
 </script>
+<style>
+#mobile-back,#mobile-pay-view { display:none }
+.mobile-pay-scroll { max-width:100% }
+@media(max-width:767px) {
+  body[data-prototype-branch="initiator"] .portal-header { display:none }
+  body[data-prototype-branch="initiator"] > main:first-of-type { margin:0;padding:0 16px 24px;max-width:100%;width:100%;min-width:0 }
+  body[data-prototype-branch="initiator"] #prototype-switcher { position:relative;top:auto;right:auto;width:calc(100% - 32px);max-width:420px;margin:8px 16px 16px;justify-content:space-between;backdrop-filter:none }
+  body[data-prototype-branch="initiator"] #prototype-switcher button { flex:0 1 auto;min-width:0;padding-inline:6px }
+  body[data-prototype-branch="initiator"] .page-head > p { display:none }
+  body[data-prototype-branch="initiator"] .page-head h1 { font-size:34px;line-height:34px;letter-spacing:-.34px;max-width:100%;overflow-wrap:break-word }
+  #mobile-back { display:grid;place-items:center;width:40px;height:40px;min-height:40px;padding:8px;margin:0 0 4px -12px;background:transparent }
+  body:has(#entry:not([hidden])) #mobile-back { display:none }
+  body[data-prototype-branch="initiator"] .help { display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:8px;row-gap:16px;align-items:start;margin:24px 0;padding:12px;min-height:128px }
+  body[data-prototype-branch="initiator"] .help > div { grid-column:1/-1;min-width:0 }
+  body[data-prototype-branch="initiator"] .help strong { font-size:18px;line-height:24px;gap:8px }
+  body[data-prototype-branch="initiator"] .help strong svg { width:20px;height:20px;align-self:start;margin-top:2px }
+  body[data-prototype-branch="initiator"] .help small { margin:6px 0 0 28px;font-size:14px;line-height:18px }
+  body[data-prototype-branch="initiator"] .help > button { grid-column:2;justify-self:start;height:40px;min-height:40px;padding-inline:20px;font-size:14px;line-height:18px;max-width:100% }
+  #request .salary-layout { display:flex;flex-direction:column;gap:24px;min-width:0 }
+  #request .salary-fields,#request .amounts { width:100%;max-width:100%;min-width:0 }
+  #request .person { gap:8px;align-items:center;font-size:18px;line-height:24px }
+  #request .person > div { flex:1;min-width:0 }
+  #request .person small { font-size:14px;line-height:18px }
+  #request #employee-edit { width:40px;height:40px }
+  #request .reason-radio-group [data-part="control"] { max-width:100%;align-items:flex-start }
+  #request .reason-radio-group [data-part="label"] { flex:1;min-width:0;white-space:normal;overflow-wrap:break-word }
+  #request .reason-radio-group [data-part="indicator"] { flex:none }
+  #request .attachment-title { font-size:20px;line-height:22px }
+  #request .file-list { grid-template-columns:1fr }
+  #request #pay { width:100%;max-width:100%;min-width:0;overflow:visible }
+  #request .pay-heading { height:40px;margin-bottom:12px;gap:4px }
+  #request .pay-heading h2 { font-size:24px;line-height:26px }
+  #mobile-pay-view { display:block;margin-bottom:20px }
+  #mobile-pay-view [role="tablist"] { display:flex;gap:2px;padding:2px;border-radius:10px;background:var(--sph-color-gray) }
+  #mobile-pay-view [role="tab"] { flex:1;justify-content:center;height:36px;border-radius:8px;font-size:14px;line-height:18px;padding:8px }
+  #mobile-pay-view [role="tab"][data-selected] { background:#fff;color:#000 }
+  #request .mobile-pay-scroll { overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:4px }
+  #request #pay-table { display:block;min-width:100%;width:100%;font-size:16px;line-height:20px }
+  #request #pay-table :is(thead,tbody) { display:block }
+  #request #pay-table tr { display:grid;grid-template-columns:repeat(var(--mobile-pay-cols,1),minmax(138px,1fr));min-width:100%;border-bottom:1px solid var(--sph-color-stroke) }
+  #request #pay-table thead th:first-child { display:none }
+  #request #pay-table thead th { font-size:14px;line-height:18px;padding:5px 16px 11px 0;border:0;min-width:0 }
+  #request #pay-table tbody th { grid-column:1/-1;font-size:12px;line-height:14px;color:var(--sph-color-gray-dark);padding:16px 0 4px;border:0;white-space:normal }
+  #request #pay-table tbody td { border:0;min-width:0;padding:0 16px 16px 0;white-space:nowrap }
+  #request #pay-table tbody td small { font-size:14px;line-height:18px;margin-top:2px }
+  #request #pay[data-mobile-view="list"] #pay-table thead { display:none }
+  #request #pay[data-mobile-view="list"] #pay-table tr { grid-template-columns:minmax(0,1fr) }
+  #request #pay[data-mobile-view="list"] #pay-table td { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;white-space:normal;padding-bottom:12px }
+  #request #pay[data-mobile-view="list"] #pay-table td::before { content:attr(data-mobile-column);font-size:14px;line-height:18px;color:var(--sph-color-gray-dark);grid-column:1;grid-row:1/3 }
+  #request #pay[data-mobile-view="list"] #pay-table td small { grid-column:2;margin:0 }
+  #request { padding-bottom:152px }
+  #request > footer { left:0;right:0;padding:0 16px;bottom:0 }
+  #request .footer-actions { display:flex;flex-direction:column;gap:8px;align-items:stretch;padding:0 0 max(12px,env(safe-area-inset-bottom));min-height:0 }
+  #request .primary { width:100%;height:56px;min-height:56px;font-size:18px;line-height:24px }
+  #request #cancel-request { margin:0;height:40px;min-height:40px;width:100%;font-size:14px;line-height:18px }
+  body[data-prototype-branch="initiator"] #success { margin-left:0;padding:24px 16px;min-height:calc(100dvh - 64px) }
+  body[data-prototype-branch="initiator"] #success h2 { font-size:34px;line-height:34px }
+  body[data-prototype-branch="initiator"] #success img { max-width:100% }
+  body[data-prototype-branch="initiator"] [data-salary-calendar] { max-width:calc(100vw - 32px)!important }
+  body[data-prototype-branch="initiator"] [data-salary-calendar] [role="dialog"] { max-width:100% }
+}
+</style>
+<style>@media(max-width:360px) { body[data-prototype-branch="initiator"] #prototype-switcher button { font-size:11px;padding-inline:4px } }</style>
+<style>
+#mobile-role-segment,#mobile-bottom-button,.mobile-upload-label { display:none }
+#mobile-form-end { height:1px }
+@media(max-width:767px) {
+  #mobile-role-segment { display:block;min-width:0;width:100% }
+  #prototype-switcher > button { display:none }
+  body[data-prototype-branch="initiator"] #prototype-switcher { padding:0;border:0;background:transparent;box-shadow:none;border-radius:10px }
+  #mobile-role-segment [data-part="list"] { width:100%;max-width:100%;justify-content:space-between }
+  #mobile-role-segment [data-part="item"] { flex:none;padding-inline:8px }
+  body[data-prototype-branch="initiator"] .page-head h1,
+  body[data-prototype-branch="initiator"] #success h2 { font-size:var(--sph-typography-heading-1-font-size);line-height:var(--sph-typography-heading-1-line-height);letter-spacing:var(--sph-typography-heading-1-letter-spacing) }
+  #request #pay[data-mobile-view="list"] #pay-table tbody th { font-size:var(--sph-typography-heading-4-font-size);line-height:var(--sph-typography-heading-4-line-height);color:var(--sph-color-black);font-weight:400;padding:20px 0 12px }
+  #request .attachment-title { display:block;font-size:var(--sph-typography-heading-4-font-size);line-height:var(--sph-typography-heading-4-line-height) }
+  #request #drop { display:block;min-height:0;border:0;border-radius:0;padding:0;margin-top:16px;background:transparent }
+  #request #drop > span { display:none }
+  #request #pick { display:block;width:100%;height:48px;min-height:48px;font-size:16px;line-height:20px;padding:0 24px;background:var(--sph-color-gray-light) }
+  #request .desktop-upload-label { display:none }
+  #request .mobile-upload-label { display:inline }
+  #request .format { margin-top:6px;font-size:12px;line-height:14px }
+  #request .file-list { margin-top:12px }
+  #request > footer .footer-actions > button,#request > footer #result { display:none }
+  #mobile-bottom-button { display:block;width:100% }
+  .mobile-bottom-stack > button,.mobile-cancel-reveal button { width:100% }
+  .mobile-cancel-reveal { display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(16px);transition:grid-template-rows 260ms ease,opacity 260ms ease,transform 260ms ease }
+  .mobile-cancel-reveal > div { min-height:0;overflow:hidden;padding-top:0;transition:padding-top 260ms ease }
+  .mobile-bottom-stack[data-at-end] .mobile-cancel-reveal { grid-template-rows:1fr;opacity:1;transform:translateY(0) }
+  .mobile-bottom-stack[data-at-end] .mobile-cancel-reveal > div { padding-top:8px }
+  .mobile-cancel-reveal button[data-variant="danger"] { height:56px;font-size:18px;line-height:24px }
+  .mobile-date-sheet [data-part="body"] { padding-bottom:16px }
+  .mobile-date-sheet [data-part="body"] > * { width:100%;max-width:100% }
+  @media(prefers-reduced-motion:reduce) { .mobile-cancel-reveal,.mobile-cancel-reveal > div { transition:none } }
+}
+</style>
+<style>
+@media(max-width:767px) {
+ #mobile-pay-view [data-part="list"] { width:100%;max-width:100% }
+ #mobile-pay-view [data-part="item"] { flex:1;max-width:none }
+ #request .file-list .remove-file { opacity:1 }
+ #request .file-list li { padding-right:40px }
+ .mobile-calendar-navigation { display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px }
+ .mobile-calendar-navigation > span { font-size:20px;line-height:22px }
+ .mobile-calendar-navigation > div { display:flex;gap:4px }
+}
+</style>
+<style>
+@media(max-width:767px) {
+ #mobile-pay-view > [data-part="root"] { width:100% }
+ #mobile-pay-view [role="tablist"] { width:100%;inline-size:100%;align-self:stretch }
+ #mobile-pay-view [role="tab"] { flex:1 1 0;max-width:none;min-width:0 }
+ #mobile-pay-view [role="tab"] [data-part="label"] { overflow:visible;text-overflow:clip }
+ #request #pay[data-mobile-view="list"] #pay-table td::before { white-space:normal;overflow-wrap:normal;word-break:normal }
+ #request #pay[data-mobile-view="list"] #pay-table td small { justify-self:end;text-align:right }
+ .mobile-date-sheet [data-part="grabber"] { display:none }
+ .mobile-date-sheet [data-part="header"] { padding:8px 8px 8px 16px }
+ .mobile-date-sheet [data-part="title"] { font-size:24px;line-height:26px }
+ .mobile-date-sheet [data-part="body"] { padding:0 8px 24px }
+ .mobile-calendar-weekdays { position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding:8px 0 4px;background:white;font-size:12px;line-height:14px;text-align:center }
+ .mobile-calendar-weekdays span:nth-last-child(-n+2) { color:var(--sph-color-gray-dark) }
+ .mobile-calendar-month { margin:0 0 32px }
+ .mobile-calendar-month h3 { margin:0;padding:8px 8px 16px;font-weight:400;font-size:20px;line-height:22px }
+ .mobile-calendar-month thead { display:none }
+ .mobile-calendar-month [data-part="day"] { height:36px }
+ .mobile-calendar-month [data-part="day-button"] { width:36px;height:36px;min-height:36px;padding:0;margin:auto }
+ .mobile-calendar-month [data-part="day-label"] { font-size:16px;line-height:20px }
+}
+</style>
 </body>
 </html>
+
+<style>
+#mobile-pay-head { display:none }
+@media(max-width:767px) {
+ #request .mobile-pay-sticky { position:sticky;top:0;z-index:5;background:var(--sph-color-white,#fff);padding-top:8px }
+ #request .mobile-pay-sticky::after { content:"";position:absolute;top:100%;left:0;right:0;height:24px;pointer-events:none;background:url("salary-sphere/mobile-scroll-fade.png") center top / 100% 24px no-repeat }
+ #request #pay[data-mobile-view="table"] #mobile-pay-head { display:block;overflow:hidden;border-bottom:1px solid var(--sph-color-stroke) }
+ #request #pay[data-mobile-view="table"] #pay-table thead { display:none }
+ #mobile-pay-head .mobile-pay-head-columns { display:grid;grid-template-columns:repeat(var(--mobile-pay-cols,1),minmax(138px,1fr));min-width:100% }
+ #mobile-pay-head .mobile-pay-head-column { padding:5px 16px 11px 0;font-size:14px;line-height:18px;color:var(--sph-color-gray-dark);text-align:left }
+ #mobile-pay-head .mobile-pay-head-date { display:block;font:inherit;color:inherit;white-space:nowrap }
+}
+</style>
+
+<style>
+#mobile-entry-button { display:none }
+@media(max-width:767px) {
+ body[data-prototype-branch="initiator"]:has(#entry:not([hidden])) > main:first-of-type > .help { display:none }
+ body[data-prototype-branch="initiator"] .page-head > #subtitle:not([hidden]) { display:block;margin-top:12px;font-size:18px;line-height:24px;color:var(--sph-color-black) }
+ body[data-prototype-branch="initiator"] #entry { padding-bottom:100px }
+ body[data-prototype-branch="initiator"] #entry > #add { display:none }
+ body[data-prototype-branch="initiator"] #mobile-entry-button { display:block;position:fixed;left:0;right:0;bottom:0;z-index:10;padding:0 16px max(12px,env(safe-area-inset-bottom));background:#fff }
+ #mobile-entry-button::before { content:"";position:absolute;left:0;right:0;bottom:100%;height:16px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff);pointer-events:none }
+ #mobile-entry-button > button { width:100%;height:56px;min-height:56px;font-size:18px;line-height:24px }
+}
+</style>
