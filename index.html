@@ -112,6 +112,34 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 @media(max-width:1000px) { .submitted-layout { grid-template-columns:minmax(0,1fr) 260px;gap:24px } body:has(#submitted:not([hidden])) > main { padding-right:28px } }
 @media(max-width:760px) { .submitted-layout { grid-template-columns:minmax(0,1fr) } .request-info { grid-row:1 } #submitted-table { overflow-x:auto } }
 
+
+/* Submitted request matches frame 9049:103163; inputs remain read-only. */
+#submitted .submitted-layout { grid-template-columns:minmax(0,700px) 300px;gap:40px }
+#submitted-tabs { margin-bottom:16px }
+#submitted-main-panel { display:flex;flex-direction:column;gap:16px;min-width:0 }
+#submitted-main-panel[hidden] { display:none }
+#submitted .submitted-person { align-self:flex-start;max-width:100%;margin-bottom:-12px }
+#submitted .submitted-main-data { gap:4px }
+#submitted .submitted-main-data > div { padding-block:8px }
+#submitted .submitted-pay { margin-top:-12px;width:max-content;max-width:100%;overflow-x:auto }
+#submitted .pay-heading { height:40px;gap:4px;margin-bottom:16px }
+#submitted .pay-heading h2 { margin:0 }
+#review-pay-toggle { display:grid;place-items:center;width:40px;height:40px;padding:10px;background:transparent }
+#review-pay-table :is(th,td) { padding-block:19px }
+#review-pay-table thead th { padding-top:5px;padding-bottom:11px }
+#review-pay-table th:first-child { min-width:195px }
+#review-pay-table :is(th,td):nth-child(2) { min-width:138px }
+#review-pay-table :is(th,td):last-child { min-width:115px;padding-right:0 }
+#submitted-documents { margin-top:0;width:600px;max-width:100% }
+#submitted-files { margin-top:12px }
+#submitted .submitted-comment { margin-top:0;padding-block:8px }
+#submitted .request-info { padding:8px 16px }
+#submitted .request-info .submitted-data { gap:0 }
+#submitted .request-info .submitted-data > div { padding-block:8px }
+#submitted-history p { margin-top:16px }
+@media(max-width:1000px) { #submitted .submitted-layout { grid-template-columns:minmax(0,1fr) 260px;gap:24px } }
+@media(max-width:760px) { #submitted .submitted-layout { grid-template-columns:minmax(0,1fr) } }
+
 /* Keep the same label node throughout focus, fill and clear transitions. */
 .kit-field [data-part="label"] {
   transition:top 180ms ease-in-out,transform 180ms ease-in-out,font-size 180ms ease-in-out,line-height 180ms ease-in-out,color 180ms ease-in-out;
@@ -257,7 +285,9 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
         <tr><th scope="row">районный коэффициент</th><td>10%</td><td class="future" hidden data-out="regional"></td></tr>
         <tr><th scope="row">северная надбавка</th><td>20%</td><td class="future" hidden data-out="north"></td></tr>
         <tr><th scope="row">оклад с РК СН</th><td><span class="pay-amount">125 000 ₽</span></td><td class="future" hidden><span class="pay-amount" data-out="gross"></span><small data-growth="gross"></small></td></tr>
-        <tr><th scope="row">условия премирования</th><td>G</td><td class="future" hidden data-out="bonusConditions"></td></tr>
+        <tr><th scope="row">квартальная премия</th><td>15%</td><td class="future" hidden data-out="quarterlyBonus"></td></tr>
+        <tr><th scope="row">годовая премия</th><td>5%</td><td class="future" hidden data-out="annualBonus"></td></tr>
+        <tr><th scope="row">сумма премий</th><td>20%</td><td class="future" hidden data-out="totalBonus"></td></tr>
         <tr><th scope="row">сдельное премирование</th><td>не применяется</td><td class="future" hidden data-out="piecework"></td></tr>
         <tr><th scope="row">тип бюджета</th><td>Capex/Opex</td><td class="future" hidden data-out="budget"></td></tr>
         <tr><th scope="row">совокупный доход</th><td><span class="pay-amount">150 000 ₽</span></td><td class="future" hidden><span class="pay-amount" data-out="income"></span><small data-growth="income"></small></td></tr>
@@ -271,18 +301,25 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
   <section id="cancelled-banner" class="approver-cb-message cancelled-message" hidden aria-live="polite"><img src="salary-sphere/approver-comment.svg" width="24" height="24" alt=""><div><p>заявка отменена инициатором с комментарием</p><small id="cancelled-at"></small><span id="cancelled-comment"></span></div></section>
   <div class="submitted-layout">
     <div class="submitted-content">
-      <div class="submitted-tabs"><span class="active">основная информация</span><span>история изменений</span></div>
+      <div id="submitted-tabs"></div>
+      <div id="submitted-main-panel">
       <div class="person submitted-person"><span class="employee-photo"><img src="salary-sphere/employee.png" alt=""></span><div>Пирогова Анастасия Дмитриевна<small>2094934 · ЭКДО</small></div></div>
-      <dl class="submitted-data"><div><dt>тип бюджета</dt><dd>Capex/Opex</dd></div><div><dt>причина изменения</dt><dd id="submitted-reason"></dd></div><div><dt>дата изменения</dt><dd id="submitted-date"></dd></div></dl>
-      <div class="submitted-pay"><h2>условия оплаты</h2><div id="submitted-table"></div></div>
+      <dl class="submitted-data submitted-main-data"><div><dt>причина изменения</dt><dd id="submitted-reason"></dd></div><div><dt>дата изменения</dt><dd id="submitted-date"></dd></div></dl>
+      <div class="submitted-pay"><div class="pay-heading"><h2>условия оплаты</h2><button class="icon" id="review-pay-toggle" type="button" aria-pressed="false" aria-controls="review-pay-table" aria-label="скрыть суммы оклада и дохода"><svg aria-hidden="true" data-eye="hide" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1.46969 1.46967C1.76258 1.17678 2.23745 1.17678 2.53035 1.46967L22.5303 21.4697C22.8232 21.7626 22.8232 22.2374 22.5303 22.5303C22.2375 22.8232 21.7626 22.8232 21.4697 22.5303L17.3626 18.4232C16.0753 19.1017 14.6693 19.5306 13.2189 19.6852C11.5788 19.8599 9.92032 19.6799 8.35598 19.1572C6.79164 18.6346 5.35802 17.7815 4.15241 16.656C2.94681 15.5304 1.99741 14.1587 1.36865 12.6339C1.36525 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36525 11.3743 1.36865 11.3661C2.19541 9.36115 3.56949 7.63706 5.32505 6.38569L1.46969 2.53033C1.17679 2.23744 1.17679 1.76256 1.46969 1.46967ZM6.4028 7.46344C4.78197 8.55823 3.51407 10.1072 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.3089 13.3978 4.13198 14.5848 5.17604 15.5595C6.2244 16.5383 7.47102 17.28 8.83132 17.7345C10.1916 18.189 11.6338 18.3456 13.0599 18.1936C14.1655 18.0758 15.2414 17.7747 16.2441 17.3047L14.0678 15.1284C13.4494 15.5372 12.7189 15.7565 11.9673 15.75C10.9841 15.7414 10.0435 15.3471 9.34823 14.6518C8.65295 13.9565 8.25857 13.016 8.25002 12.0327C8.24349 11.2812 8.46279 10.5506 8.87157 9.93222L6.4028 7.46344ZM9.96964 11.0303C9.82346 11.3363 9.74697 11.6743 9.74997 12.0197C9.75509 12.6096 9.99172 13.174 10.4089 13.5911C10.8261 14.0083 11.3904 14.2449 11.9803 14.2501C12.3257 14.2531 12.6637 14.1766 12.9697 14.0304L9.96964 11.0303ZM17.0623 7.12491C15.1803 6.02055 12.9885 5.56251 10.8218 5.82073C10.4105 5.86975 10.0373 5.57605 9.98829 5.16475C9.93927 4.75345 10.233 4.38029 10.6443 4.33127C13.1363 4.03429 15.657 4.56108 17.8215 5.83119C19.986 7.1013 21.6753 9.04492 22.6314 11.3652C22.6332 11.3695 22.6349 11.3738 22.6366 11.3781C22.6381 11.382 22.6397 11.386 22.6411 11.39C22.787 11.7829 22.787 12.2151 22.6411 12.608C22.638 12.6164 22.6348 12.6247 22.6314 12.633C22.2382 13.5862 21.7186 14.4821 21.0866 15.2967C20.8327 15.624 20.3615 15.6835 20.0343 15.4296C19.707 15.1757 19.6475 14.7045 19.9015 14.3773C20.4474 13.6736 20.8969 12.9001 21.2379 12.0774C21.2547 12.0264 21.2547 11.9715 21.2379 11.9206C20.4053 9.91019 18.9393 8.22631 17.0623 7.12491Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</svg><svg aria-hidden="true" data-eye="show" hidden width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 5.75061C10.0196 5.75061 8.08376 6.33865 6.43794 7.44018C4.79701 8.53843 3.51806 10.0978 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.51806 13.9022 4.79701 15.4616 6.43794 16.5598C8.08376 17.6613 10.0196 18.2494 12 18.2494C13.9804 18.2494 15.9163 17.6613 17.5621 16.5598C19.203 15.4616 20.482 13.9022 21.2379 12.0784C21.2547 12.0275 21.2547 11.9725 21.2379 11.9216C20.482 10.0978 19.203 8.53843 17.5621 7.44018C15.9163 6.33865 13.9804 5.75061 12 5.75061ZM5.60363 6.19361C7.49632 4.92685 9.72253 4.25061 12 4.25061C14.2775 4.25061 16.5037 4.92685 18.3964 6.19361C20.2891 7.46037 21.763 9.26059 22.6314 11.366C22.6348 11.3743 22.638 11.3826 22.6411 11.391C22.787 11.7839 22.787 12.2161 22.6411 12.609C22.638 12.6174 22.6348 12.6257 22.6314 12.6339C21.763 14.7394 20.2891 16.5396 18.3964 17.8064C16.5037 19.0731 14.2775 19.7494 12 19.7494C9.72253 19.7494 7.49632 19.0731 5.60363 17.8064C3.71094 16.5396 2.237 14.7394 1.36867 12.6339C1.36526 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36526 11.3743 1.36867 11.366C2.237 9.26059 3.71094 7.46037 5.60363 6.19361ZM12 9.74999C10.7574 9.74999 9.75002 10.7574 9.75002 12C9.75002 13.2426 10.7574 14.25 12 14.25C13.2427 14.25 14.25 13.2426 14.25 12C14.25 10.7574 13.2427 9.74999 12 9.74999ZM8.25002 12C8.25002 9.92893 9.92895 8.24999 12 8.24999C14.0711 8.24999 15.75 9.92893 15.75 12C15.75 14.0711 14.0711 15.75 12 15.75C9.92895 15.75 8.25002 14.0711 8.25002 12Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</svg></button></div><div id="submitted-table"></div></div>
       <div id="submitted-documents"><strong class="attachment-title">необязательные документы</strong><ul class="file-list" id="submitted-files"></ul></div>
       <dl class="submitted-data submitted-comment"><div><dt>комментарий</dt><dd id="submitted-comment"></dd></div></dl>
+      </div>
+      <div id="submitted-history" hidden><p>заявка отправлена на согласование</p></div>
     </div>
     <aside class="request-info"><dl class="submitted-data">
       <div><dt>номер заявки</dt><dd>475935</dd></div>
       <div><dt>дата создания</dt><dd id="submitted-created"></dd></div>
       <div><dt>срок принятия решения</dt><dd id="submitted-deadline"></dd></div>
-      <div><dt>статус</dt><dd class="request-status">● на согласовании</dd></div>
+      <div><dt>статус</dt><dd class="request-status" id="submitted-status"></dd></div>
       <div><dt>инициатор</dt><dd class="initiator"><span class="initiator-avatar"><img src="salary-sphere/initiator.svg" alt=""></span><span>Семёнов Юрий Михайлович<small>2094934</small></span></dd></div>
     </dl></aside>
   </div>
@@ -298,12 +335,13 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
   <div class="submitted-layout">
     <div class="cb-content">
       <div class="person submitted-person"><span class="employee-photo"><img src="salary-sphere/employee.png" alt=""></span><div>Пирогова Анастасия Дмитриевна<small>2094934 · ЭКДО</small></div></div>
+      <dl class="submitted-data cb-department-path"><div><dt>полный путь до подразделения</dt><dd>X5 RG・Торговая сеть Пятерочка・Территория Волга・Центральный офис Территории Волга・Управление маркетинга</dd></div></dl>
       <div id="cb-main-data"></div>
       <section class="submitted-pay"><div class="cb-pay-heading"><div class="pay-heading"><h2>условия оплаты</h2><button class="icon" id="cb-pay-toggle" type="button" aria-pressed="false" aria-controls="cb-pay-table" aria-label="скрыть суммы оклада и дохода"><svg aria-hidden="true" data-eye="hide" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M1.46969 1.46967C1.76258 1.17678 2.23745 1.17678 2.53035 1.46967L22.5303 21.4697C22.8232 21.7626 22.8232 22.2374 22.5303 22.5303C22.2375 22.8232 21.7626 22.8232 21.4697 22.5303L17.3626 18.4232C16.0753 19.1017 14.6693 19.5306 13.2189 19.6852C11.5788 19.8599 9.92032 19.6799 8.35598 19.1572C6.79164 18.6346 5.35802 17.7815 4.15241 16.656C2.94681 15.5304 1.99741 14.1587 1.36865 12.6339C1.36525 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36525 11.3743 1.36865 11.3661C2.19541 9.36115 3.56949 7.63706 5.32505 6.38569L1.46969 2.53033C1.17679 2.23744 1.17679 1.76256 1.46969 1.46967ZM6.4028 7.46344C4.78197 8.55823 3.51407 10.1072 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.3089 13.3978 4.13198 14.5848 5.17604 15.5595C6.2244 16.5383 7.47102 17.28 8.83132 17.7345C10.1916 18.189 11.6338 18.3456 13.0599 18.1936C14.1655 18.0758 15.2414 17.7747 16.2441 17.3047L14.0678 15.1284C13.4494 15.5372 12.7189 15.7565 11.9673 15.75C10.9841 15.7414 10.0435 15.3471 9.34823 14.6518C8.65295 13.9565 8.25857 13.016 8.25002 12.0327C8.24349 11.2812 8.46279 10.5506 8.87157 9.93222L6.4028 7.46344ZM9.96964 11.0303C9.82346 11.3363 9.74697 11.6743 9.74997 12.0197C9.75509 12.6096 9.99172 13.174 10.4089 13.5911C10.8261 14.0083 11.3904 14.2449 11.9803 14.2501C12.3257 14.2531 12.6637 14.1766 12.9697 14.0304L9.96964 11.0303ZM17.0623 7.12491C15.1803 6.02055 12.9885 5.56251 10.8218 5.82073C10.4105 5.86975 10.0373 5.57605 9.98829 5.16475C9.93927 4.75345 10.233 4.38029 10.6443 4.33127C13.1363 4.03429 15.657 4.56108 17.8215 5.83119C19.986 7.1013 21.6753 9.04492 22.6314 11.3652C22.6332 11.3695 22.6349 11.3738 22.6366 11.3781C22.6381 11.382 22.6397 11.386 22.6411 11.39C22.787 11.7829 22.787 12.2151 22.6411 12.608C22.638 12.6164 22.6348 12.6247 22.6314 12.633C22.2382 13.5862 21.7186 14.4821 21.0866 15.2967C20.8327 15.624 20.3615 15.6835 20.0343 15.4296C19.707 15.1757 19.6475 14.7045 19.9015 14.3773C20.4474 13.6736 20.8969 12.9001 21.2379 12.0774C21.2547 12.0264 21.2547 11.9715 21.2379 11.9206C20.4053 9.91019 18.9393 8.22631 17.0623 7.12491Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
 </svg><svg aria-hidden="true" data-eye="show" hidden width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 5.75061C10.0196 5.75061 8.08376 6.33865 6.43794 7.44018C4.79701 8.53843 3.51806 10.0978 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.51806 13.9022 4.79701 15.4616 6.43794 16.5598C8.08376 17.6613 10.0196 18.2494 12 18.2494C13.9804 18.2494 15.9163 17.6613 17.5621 16.5598C19.203 15.4616 20.482 13.9022 21.2379 12.0784C21.2547 12.0275 21.2547 11.9725 21.2379 11.9216C20.482 10.0978 19.203 8.53843 17.5621 7.44018C15.9163 6.33865 13.9804 5.75061 12 5.75061ZM5.60363 6.19361C7.49632 4.92685 9.72253 4.25061 12 4.25061C14.2775 4.25061 16.5037 4.92685 18.3964 6.19361C20.2891 7.46037 21.763 9.26059 22.6314 11.366C22.6348 11.3743 22.638 11.3826 22.6411 11.391C22.787 11.7839 22.787 12.2161 22.6411 12.609C22.638 12.6174 22.6348 12.6257 22.6314 12.6339C21.763 14.7394 20.2891 16.5396 18.3964 17.8064C16.5037 19.0731 14.2775 19.7494 12 19.7494C9.72253 19.7494 7.49632 19.0731 5.60363 17.8064C3.71094 16.5396 2.237 14.7394 1.36867 12.6339C1.36526 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36526 11.3743 1.36867 11.366C2.237 9.26059 3.71094 7.46037 5.60363 6.19361ZM12 9.74999C10.7574 9.74999 9.75002 10.7574 9.75002 12C9.75002 13.2426 10.7574 14.25 12 14.25C13.2427 14.25 14.25 13.2426 14.25 12C14.25 10.7574 13.2427 9.74999 12 9.74999ZM8.25002 12C8.25002 9.92893 9.92895 8.24999 12 8.24999C14.0711 8.24999 15.75 9.92893 15.75 12C15.75 14.0711 14.0711 15.75 12 15.75C9.92895 15.75 8.25002 14.0711 8.25002 12Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
-</svg></button></div><button type="button" id="cb-edit" class="cb-edit"><img src="salary-sphere/edit.svg" alt="" width="16" height="16">изменить</button></div><table id="cb-pay-table"><thead><tr><th>показатель</th><th>текущие условия<small>(до 2 сентября)</small></th><th>новые условия<small>(со 2 сентября)</small></th></tr></thead><tbody><tr><th scope="row">оклад без РК СН</th><td><span class="pay-amount">100 000 ₽</span></td><td><span class="pay-amount">120 000 ₽</span><small>+20%</small></td></tr><tr><th scope="row">районный коэффициент</th><td>10%</td><td>10%</td></tr><tr><th scope="row">северная надбавка</th><td>20%</td><td>20%</td></tr><tr><th scope="row">оклад с РК СН</th><td><span class="pay-amount">125 000 ₽</span></td><td><span class="pay-amount">144 000 ₽</span><small>+15,2%</small></td></tr><tr><th scope="row">условия премирования</th><td>G</td><td>G</td></tr><tr><th scope="row">сдельное премирование</th><td>не применяется</td><td>не применяется</td></tr><tr><th scope="row">тип бюджета</th><td>Capex/Opex</td><td>Capex/Opex</td></tr><tr><th scope="row">совокупный доход</th><td><span class="pay-amount">150 000 ₽</span></td><td><span class="pay-amount">172 800 ₽</span><small>+15,2%</small></td></tr></tbody></table></section>
+</svg></button></div><button type="button" id="cb-edit" class="cb-edit"><img src="salary-sphere/edit.svg" alt="" width="16" height="16">изменить</button></div><table id="cb-pay-table"><thead><tr><th>показатель</th><th>текущие условия<small>(до 2 сентября)</small></th><th>новые условия<small>(со 2 сентября)</small></th></tr></thead><tbody><tr><th scope="row">оклад без РК СН</th><td><span class="pay-amount">100 000 ₽</span></td><td><span class="pay-amount">120 000 ₽</span><small>+20%</small></td></tr><tr><th scope="row">районный коэффициент</th><td>10%</td><td>10%</td></tr><tr><th scope="row">северная надбавка</th><td>20%</td><td>20%</td></tr><tr><th scope="row">оклад с РК СН</th><td><span class="pay-amount">125 000 ₽</span></td><td><span class="pay-amount">144 000 ₽</span><small>+15,2%</small></td></tr><tr><th scope="row">квартальная премия</th><td>15%</td><td>15%</td></tr><tr><th scope="row">годовая премия</th><td>5%</td><td>5%</td></tr><tr><th scope="row">сумма премий</th><td>20%</td><td>20%</td></tr><tr><th scope="row">сдельное премирование</th><td>не применяется</td><td>не применяется</td></tr><tr><th scope="row">тип бюджета</th><td>Capex/Opex</td><td>Capex/Opex</td></tr><tr><th scope="row">совокупный доход</th><td><span class="pay-amount">150 000 ₽</span></td><td><span class="pay-amount">172 800 ₽</span><small>+15,2%</small></td></tr></tbody></table></section>
       <section class="cb-documents"><strong class="attachment-title">необязательные документы</strong><ul class="file-list"><li><img class="file-thumb" src="salary-sphere/file-preview.png" alt=""><span class="file-info"><span class="file-name">должностная инструкция.pdf</span><small>10 МБ・pdf</small></span></li><li><img class="file-thumb" src="salary-sphere/file-preview.png" alt=""><span class="file-info"><span class="file-name">оффер.pdf</span><small>10 МБ・pdf</small></span></li></ul></section>
       <dl class="submitted-data cb-initiator-comment"><div><dt>комментарий инициатора</dt><dd>тут будет комментарий, если инициатор его оставит</dd></div></dl>
       <div id="cb-comment" class="kit-field"></div>
@@ -335,7 +373,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 <path d="M1.46969 1.46967C1.76258 1.17678 2.23745 1.17678 2.53035 1.46967L22.5303 21.4697C22.8232 21.7626 22.8232 22.2374 22.5303 22.5303C22.2375 22.8232 21.7626 22.8232 21.4697 22.5303L17.3626 18.4232C16.0753 19.1017 14.6693 19.5306 13.2189 19.6852C11.5788 19.8599 9.92032 19.6799 8.35598 19.1572C6.79164 18.6346 5.35802 17.7815 4.15241 16.656C2.94681 15.5304 1.99741 14.1587 1.36865 12.6339C1.36525 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36525 11.3743 1.36865 11.3661C2.19541 9.36115 3.56949 7.63706 5.32505 6.38569L1.46969 2.53033C1.17679 2.23744 1.17679 1.76256 1.46969 1.46967ZM6.4028 7.46344C4.78197 8.55823 3.51407 10.1072 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.3089 13.3978 4.13198 14.5848 5.17604 15.5595C6.2244 16.5383 7.47102 17.28 8.83132 17.7345C10.1916 18.189 11.6338 18.3456 13.0599 18.1936C14.1655 18.0758 15.2414 17.7747 16.2441 17.3047L14.0678 15.1284C13.4494 15.5372 12.7189 15.7565 11.9673 15.75C10.9841 15.7414 10.0435 15.3471 9.34823 14.6518C8.65295 13.9565 8.25857 13.016 8.25002 12.0327C8.24349 11.2812 8.46279 10.5506 8.87157 9.93222L6.4028 7.46344ZM9.96964 11.0303C9.82346 11.3363 9.74697 11.6743 9.74997 12.0197C9.75509 12.6096 9.99172 13.174 10.4089 13.5911C10.8261 14.0083 11.3904 14.2449 11.9803 14.2501C12.3257 14.2531 12.6637 14.1766 12.9697 14.0304L9.96964 11.0303ZM17.0623 7.12491C15.1803 6.02055 12.9885 5.56251 10.8218 5.82073C10.4105 5.86975 10.0373 5.57605 9.98829 5.16475C9.93927 4.75345 10.233 4.38029 10.6443 4.33127C13.1363 4.03429 15.657 4.56108 17.8215 5.83119C19.986 7.1013 21.6753 9.04492 22.6314 11.3652C22.6332 11.3695 22.6349 11.3738 22.6366 11.3781C22.6381 11.382 22.6397 11.386 22.6411 11.39C22.787 11.7829 22.787 12.2151 22.6411 12.608C22.638 12.6164 22.6348 12.6247 22.6314 12.633C22.2382 13.5862 21.7186 14.4821 21.0866 15.2967C20.8327 15.624 20.3615 15.6835 20.0343 15.4296C19.707 15.1757 19.6475 14.7045 19.9015 14.3773C20.4474 13.6736 20.8969 12.9001 21.2379 12.0774C21.2547 12.0264 21.2547 11.9715 21.2379 11.9206C20.4053 9.91019 18.9393 8.22631 17.0623 7.12491Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
 </svg><svg aria-hidden="true" data-eye="show" hidden width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 5.75061C10.0196 5.75061 8.08376 6.33865 6.43794 7.44018C4.79701 8.53843 3.51806 10.0978 2.76211 11.9216C2.74531 11.9725 2.74531 12.0275 2.76211 12.0784C3.51806 13.9022 4.79701 15.4616 6.43794 16.5598C8.08376 17.6613 10.0196 18.2494 12 18.2494C13.9804 18.2494 15.9163 17.6613 17.5621 16.5598C19.203 15.4616 20.482 13.9022 21.2379 12.0784C21.2547 12.0275 21.2547 11.9725 21.2379 11.9216C20.482 10.0978 19.203 8.53843 17.5621 7.44018C15.9163 6.33865 13.9804 5.75061 12 5.75061ZM5.60363 6.19361C7.49632 4.92685 9.72253 4.25061 12 4.25061C14.2775 4.25061 16.5037 4.92685 18.3964 6.19361C20.2891 7.46037 21.763 9.26059 22.6314 11.366C22.6348 11.3743 22.638 11.3826 22.6411 11.391C22.787 11.7839 22.787 12.2161 22.6411 12.609C22.638 12.6174 22.6348 12.6257 22.6314 12.6339C21.763 14.7394 20.2891 16.5396 18.3964 17.8064C16.5037 19.0731 14.2775 19.7494 12 19.7494C9.72253 19.7494 7.49632 19.0731 5.60363 17.8064C3.71094 16.5396 2.237 14.7394 1.36867 12.6339C1.36526 12.6257 1.362 12.6174 1.3589 12.609C1.21305 12.2161 1.21305 11.7839 1.3589 11.391C1.362 11.3826 1.36526 11.3743 1.36867 11.366C2.237 9.26059 3.71094 7.46037 5.60363 6.19361ZM12 9.74999C10.7574 9.74999 9.75002 10.7574 9.75002 12C9.75002 13.2426 10.7574 14.25 12 14.25C13.2427 14.25 14.25 13.2426 14.25 12C14.25 10.7574 13.2427 9.74999 12 9.74999ZM8.25002 12C8.25002 9.92893 9.92895 8.24999 12 8.24999C14.0711 8.24999 15.75 9.92893 15.75 12C15.75 14.0711 14.0711 15.75 12 15.75C9.92895 15.75 8.25002 14.0711 8.25002 12Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
-</svg></button></div></div><table id="approver-pay-table"><thead><tr><th>показатель</th><th>текущие условия<small>(до 2 сентября)</small></th><th>новые условия<small>(со 2 сентября)</small></th></tr></thead><tbody><tr><th scope="row">оклад без РК СН</th><td><span class="pay-amount">100 000 ₽</span></td><td><span class="pay-amount">120 000 ₽</span><small>+20%</small></td></tr><tr><th scope="row">районный коэффициент</th><td>10%</td><td>10%</td></tr><tr><th scope="row">северная надбавка</th><td>20%</td><td>20%</td></tr><tr><th scope="row">оклад с РК СН</th><td><span class="pay-amount">125 000 ₽</span></td><td><span class="pay-amount">144 000 ₽</span><small>+15,2%</small></td></tr><tr><th scope="row">условия премирования</th><td>G</td><td>G</td></tr><tr><th scope="row">сдельное премирование</th><td>не применяется</td><td>не применяется</td></tr><tr><th scope="row">тип бюджета</th><td>Capex/Opex</td><td>Capex/Opex</td></tr><tr><th scope="row">совокупный доход</th><td><span class="pay-amount">150 000 ₽</span></td><td><span class="pay-amount">172 800 ₽</span><small>+15,2%</small></td></tr></tbody></table></section>
+</svg></button></div></div><table id="approver-pay-table"><thead><tr><th>показатель</th><th>текущие условия<small>(до 2 сентября)</small></th><th>новые условия<small>(со 2 сентября)</small></th></tr></thead><tbody><tr><th scope="row">оклад без РК СН</th><td><span class="pay-amount">100 000 ₽</span></td><td><span class="pay-amount">120 000 ₽</span><small>+20%</small></td></tr><tr><th scope="row">районный коэффициент</th><td>10%</td><td>10%</td></tr><tr><th scope="row">северная надбавка</th><td>20%</td><td>20%</td></tr><tr><th scope="row">оклад с РК СН</th><td><span class="pay-amount">125 000 ₽</span></td><td><span class="pay-amount">144 000 ₽</span><small>+15,2%</small></td></tr><tr><th scope="row">квартальная премия</th><td>15%</td><td>15%</td></tr><tr><th scope="row">годовая премия</th><td>5%</td><td>5%</td></tr><tr><th scope="row">сумма премий</th><td>20%</td><td>20%</td></tr><tr><th scope="row">сдельное премирование</th><td>не применяется</td><td>не применяется</td></tr><tr><th scope="row">тип бюджета</th><td>Capex/Opex</td><td>Capex/Opex</td></tr><tr><th scope="row">совокупный доход</th><td><span class="pay-amount">150 000 ₽</span></td><td><span class="pay-amount">172 800 ₽</span><small>+15,2%</small></td></tr></tbody></table></section>
       <section class="cb-documents"><strong class="attachment-title">необязательные документы</strong><ul class="file-list"><li><img class="file-thumb" src="salary-sphere/file-preview.png" alt=""><span class="file-info"><span class="file-name">должностная инструкция.pdf</span><small>10 МБ・pdf</small></span></li><li><img class="file-thumb" src="salary-sphere/file-preview.png" alt=""><span class="file-info"><span class="file-name">оффер.pdf</span><small>10 МБ・pdf</small></span></li></ul></section>
       <dl class="submitted-data cb-initiator-comment"><div><dt>комментарий инициатора</dt><dd>тут будет комментарий, если инициатор его оставит</dd></div></dl>
       <dl class="submitted-data cb-initiator-comment"><div><dt>комментарий C&amp;B</dt><dd>тут будет комментарий, если сотрудник C&amp;B его оставит</dd></div></dl>
@@ -416,11 +454,11 @@ h2 { font-size:24px;line-height:26px;font-weight:400 }
 .comment textarea { resize:vertical }
 fieldset { margin:0;padding:0 0 8px;border:0;min-width:0;min-height:64px }
 legend { padding:0;margin:0 0 6px }
-.reason-radio-group { gap:6px;margin-bottom:8px }
-.reason-radio-group [data-part="group-label"] { font-size:14px;line-height:18px;color:var(--sph-color-gray-dark) }
-.reason-radio-group [data-part="options"] { gap:12px }
-.reason-radio-group [data-part="label"] { white-space:normal;overflow:visible;text-overflow:clip }
-.reason-radio-group [data-part="error"] { margin-top:-2px }
+.reason-radio-group,.budget-radio-group { gap:6px;margin-bottom:8px }
+:is(.reason-radio-group,.budget-radio-group) [data-part="group-label"] { font-size:14px;line-height:18px;color:var(--sph-color-gray-dark) }
+:is(.reason-radio-group,.budget-radio-group) [data-part="options"] { gap:12px }
+:is(.reason-radio-group,.budget-radio-group) [data-part="label"] { white-space:normal;overflow:visible;text-overflow:clip }
+:is(.reason-radio-group,.budget-radio-group) [data-part="error"] { margin-top:2px;font-size:12px;line-height:14px;color:#fb5050 }
 .radio-row { display:flex;flex-wrap:wrap;gap:10px 24px }
 .field-error { margin:0;color:var(--sph-color-red);font:12px/14px var(--sph-font-family-primary) }
 #budget-error:not([hidden]) { margin-top:-6px }
@@ -454,7 +492,7 @@ input[type=radio] { width:24px;height:24px;margin:0;accent-color:#000 }
 :is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) :is(th,td) { padding:17px 16px 17px 0;text-align:left;border-bottom:1px solid var(--sph-color-stroke);font-weight:400 }
 :is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) tbody :is(th,td) { vertical-align:top }
 :is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) thead { color:var(--sph-color-gray-dark) }
-:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) thead th { padding-block:8px }
+:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) thead th { padding-block:8px;vertical-align:top }
 :is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) td,:is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) thead th:nth-child(n+2) { min-width:100px }
 :is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table)[data-masked] .pay-amount { filter:blur(5px);user-select:none;display:inline-block }
 :is(#pay-table,#review-pay-table,#cb-pay-table,#approver-pay-table) td small { display:block;color:var(--sph-color-green) }
@@ -538,6 +576,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 :is(#cb-screen,#approver-screen) .help { margin-bottom:24px }
 .cb-content { min-width:0 }
 .cb-content > .submitted-data { margin-top:4px }
+#cb-screen .cb-department-path { padding-block:8px;margin-bottom:12px }
 .cb-pay-heading { display:flex;align-items:center;justify-content:space-between;gap:12px;width:max-content;min-width:460px;margin-bottom:16px }
 :is(#cb-screen,#approver-screen) .pay-heading,:is(#cb-screen,#approver-screen) .pay-heading h2 { margin:0 }
 :is(#cb-screen,#approver-screen) .pay-heading { height:40px }
@@ -555,6 +594,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 @media(max-width:1100px) { :is(#cb-screen,#approver-screen) { padding-right:28px } .cb-footer { gap:16px } .cb-left-actions { flex-wrap:wrap } :is(#cb-screen,#approver-screen) .primary,:is(#cb-screen,#approver-screen) .submitted-cancel { min-width:130px } }
 @media(max-width:760px) { :is(#cb-screen,#approver-screen) .submitted-pay { overflow-x:auto } .cb-footer { flex-wrap:wrap } :is(#cb-screen,#approver-screen) { padding-bottom:180px } }
 
+.budget-radio-group { padding-top:8px;margin-bottom:0 }
 .cb-edit-fields { display:grid;gap:12px }
 .cb-edit-numbers { display:grid;gap:12px;width:294px;max-width:100% }
 .cb-edit-modal [data-part="title"] { white-space:normal;max-width:400px }
@@ -601,7 +641,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     const sn = 20;
     const base = next / (1 + (rk + sn) / 100);
     document.querySelectorAll('.future').forEach(cell => { cell.hidden = !(date.value || valid); });
-    const data = valid ? { base:money.format(base),gross:money.format(next),income:money.format(next*1.2),bonusConditions:'G',piecework:'не применяется',budget:'Capex/Opex',regional:rk ? rk+'%' : 'отсутствует',north:sn ? sn+'%' : 'отсутствует' } : {bonusConditions:'G',piecework:'не применяется',budget:'Capex/Opex',regional:'10%',north:'20%'};
+    const data = valid ? { base:money.format(base),gross:money.format(next),income:money.format(next*1.2),quarterlyBonus:'15%',annualBonus:'5%',totalBonus:'20%',piecework:'не применяется',budget:'Capex/Opex',regional:rk ? rk+'%' : 'отсутствует',north:sn ? sn+'%' : 'отсутствует' } : {quarterlyBonus:'15%',annualBonus:'5%',totalBonus:'20%',piecework:'не применяется',budget:'Capex/Opex',regional:'10%',north:'20%'};
     const previous = date.value ? new Date(date.value + 'T12:00:00') : null;
     get('new-date').textContent = previous ? '(' + (previous.getDate() === 2 ? 'со ' : 'с ') + dateLabel.format(previous) + ')' : '';
     get('old-date').textContent = previous ? '(до ' + dateLabel.format(previous) + ')' : '';
@@ -643,7 +683,15 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     table.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
     table.removeAttribute('data-masked');
     table.querySelectorAll('[aria-hidden]').forEach(node => node.removeAttribute('aria-hidden'));
+    const rows=[...table.tBodies[0].rows];
+    const piecework=rows.find(row=>row.cells[0].textContent==='сдельное премирование');
+    const quarterly=rows.find(row=>row.cells[0].textContent==='квартальная премия');
+    if(piecework && quarterly) quarterly.before(piecework);
     get('submitted-table').replaceChildren(table);
+    get('review-pay-toggle').setAttribute('aria-pressed','false');
+    get('review-pay-toggle').setAttribute('aria-label','скрыть суммы оклада и дохода');
+    get('review-pay-toggle').querySelector('[data-eye=hide]').removeAttribute('hidden');
+    get('review-pay-toggle').querySelector('[data-eye=show]').setAttribute('hidden','');
     if (!get('file-list').children.length) addFiles(demoFiles);
     const items = [...get('file-list').children].map(node => {
       const clone = node.cloneNode(true);
@@ -659,7 +707,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
     get('submitted-deadline').textContent = stamp.format(deadline);
     window.scrollTo(0,0);
   });
-  for (const id of ['pay-toggle','cb-pay-toggle','approver-pay-toggle']) get(id).addEventListener('click', event => {
+  for (const id of ['pay-toggle','review-pay-toggle','cb-pay-toggle','approver-pay-toggle']) get(id).addEventListener('click', event => {
     const control = event.currentTarget;
     const table = get(control.getAttribute('aria-controls'));
     const masked = table.toggleAttribute('data-masked');
@@ -735,9 +783,9 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
   drop.addEventListener('dragleave',() => delete drop.dataset.over);
   drop.addEventListener('drop',event => { event.preventDefault();delete drop.dataset.over;addFiles(event.dataTransfer.files); });
   if (location.hash === '#cancel' || location.hash === '#submitted') {
-    get('reason').value = 'удержание сотрудника';
-    date.value = '2026-12-25';
-    gross.value = '200000';
+    get('reason').value = 'соблюдение условий приёма или перевода';
+    date.value = '2026-09-02';
+    gross.value = '144000';
     renderPay();
     showForm();
     get('return-to-requests').click();
@@ -745,7 +793,7 @@ body:has(#submitted:not([hidden])) .help { margin-bottom:24px }
 
 })();
 </script>
-<script defer src="salary-sphere/salary-sphere.js?v=reason-radio-lowercase-1"></script>
+<script defer src="salary-sphere/salary-sphere.js?v=review-screen-3"></script>
 
 <script>
 (() => {
